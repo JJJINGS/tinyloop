@@ -1,0 +1,124 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+Using device: npu:1
+
+========================================================================
+[Exp 2a] Measuring Peak Training Memory vs. Effective Depth K ...
+========================================================================
+[W1216 00:04:37.583321953 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+  Depth K= 2 | Peak Total MB -> Explicit:   354.0 | Loop (BPTT):   353.9 | DEQ (Implicit):  641.8
+  Depth K= 5 | Peak Total MB -> Explicit:   642.6 | Loop (BPTT):   642.0 | DEQ (Implicit):  737.8
+  Depth K=10 | Peak Total MB -> Explicit:  1123.4 | Loop (BPTT):  1122.1 | DEQ (Implicit):  737.8
+  Depth K=15 | Peak Total MB -> Explicit:  1604.3 | Loop (BPTT):  1602.3 | DEQ (Implicit):  737.8
+  Depth K=20 | Peak Total MB -> Explicit:  2085.2 | Loop (BPTT):  2082.4 | DEQ (Implicit):  737.8
+  Depth K=30 | Peak Total MB -> Explicit:  3046.9 | Loop (BPTT):  3042.7 | DEQ (Implicit):  737.8
+  Depth K=40 | Peak Total MB -> Explicit:  4008.6 | Loop (BPTT):  4003.0 | DEQ (Implicit):  737.8
+/home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop/data.py:83: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:423.)
+  x_train = (torch.tensor(train_raw.data, device=device).permute(0, 3, 1, 2).float() / 255.0 - mean) / std
+Preloaded CIFAR-10 onto npu:1 from: /home/ma-user/modelarts/user-job-dir/yzh/code/implicit network
+
+------------------------------------------------------------------------
+[Train] Explicit (1-Layer) | Total Params: 43,274 | Core Params: 37,120
+------------------------------------------------------------------------
+  Epoch  1/15 | Train Acc: 43.70% | Test Acc: 53.42% | Time:  1.73s
+  Epoch  2/15 | Train Acc: 57.39% | Test Acc: 60.01% | Time:  1.22s
+  Epoch  3/15 | Train Acc: 63.29% | Test Acc: 64.95% | Time:  1.22s
+  Epoch  4/15 | Train Acc: 67.25% | Test Acc: 67.61% | Time:  1.22s
+  Epoch  5/15 | Train Acc: 69.74% | Test Acc: 70.15% | Time:  1.22s
+  Epoch  6/15 | Train Acc: 71.49% | Test Acc: 70.75% | Time:  1.22s
+  Epoch  7/15 | Train Acc: 72.83% | Test Acc: 72.51% | Time:  1.22s
+  Epoch  8/15 | Train Acc: 73.56% | Test Acc: 72.45% | Time:  1.23s
+  Epoch  9/15 | Train Acc: 74.61% | Test Acc: 73.36% | Time:  1.22s
+  Epoch 10/15 | Train Acc: 75.17% | Test Acc: 74.23% | Time:  1.23s
+  Epoch 11/15 | Train Acc: 75.65% | Test Acc: 74.17% | Time:  1.22s
+  Epoch 12/15 | Train Acc: 76.01% | Test Acc: 74.52% | Time:  1.22s
+  Epoch 13/15 | Train Acc: 76.22% | Test Acc: 74.70% | Time:  1.22s
+  Epoch 14/15 | Train Acc: 76.39% | Test Acc: 74.74% | Time:  1.22s
+  Epoch 15/15 | Train Acc: 76.58% | Test Acc: 74.83% | Time:  1.22s
+
+------------------------------------------------------------------------
+[Train] Explicit (5-Layer) | Total Params: 191,754 | Core Params: 185,600
+------------------------------------------------------------------------
+  Epoch  1/15 | Train Acc: 46.75% | Test Acc: 56.96% | Time:  3.65s
+  Epoch  2/15 | Train Acc: 63.06% | Test Acc: 66.24% | Time:  3.62s
+  Epoch  3/15 | Train Acc: 69.94% | Test Acc: 71.30% | Time:  3.62s
+  Epoch  4/15 | Train Acc: 73.68% | Test Acc: 73.53% | Time:  3.62s
+  Epoch  5/15 | Train Acc: 76.32% | Test Acc: 75.17% | Time:  3.62s
+  Epoch  6/15 | Train Acc: 78.35% | Test Acc: 75.83% | Time:  3.62s
+  Epoch  7/15 | Train Acc: 79.78% | Test Acc: 78.16% | Time:  3.62s
+  Epoch  8/15 | Train Acc: 81.01% | Test Acc: 78.27% | Time:  3.63s
+  Epoch  9/15 | Train Acc: 82.01% | Test Acc: 79.42% | Time:  3.63s
+  Epoch 10/15 | Train Acc: 83.20% | Test Acc: 79.66% | Time:  3.62s
+  Epoch 11/15 | Train Acc: 83.88% | Test Acc: 80.61% | Time:  3.62s
+  Epoch 12/15 | Train Acc: 84.54% | Test Acc: 80.77% | Time:  3.62s
+  Epoch 13/15 | Train Acc: 85.31% | Test Acc: 81.12% | Time:  3.62s
+  Epoch 14/15 | Train Acc: 85.52% | Test Acc: 81.15% | Time:  3.62s
+  Epoch 15/15 | Train Acc: 85.65% | Test Acc: 81.22% | Time:  3.62s
+
+------------------------------------------------------------------------
+[Train] Loop (K=5) | Total Params: 43,274 | Core Params: 37,120
+------------------------------------------------------------------------
+  Epoch  1/15 | Train Acc: 45.85% | Test Acc: 55.62% | Time:  3.62s
+  Epoch  2/15 | Train Acc: 60.61% | Test Acc: 63.61% | Time:  3.62s
+  Epoch  3/15 | Train Acc: 66.84% | Test Acc: 68.09% | Time:  3.62s
+  Epoch  4/15 | Train Acc: 70.52% | Test Acc: 70.31% | Time:  3.62s
+  Epoch  5/15 | Train Acc: 72.99% | Test Acc: 73.59% | Time:  3.62s
+  Epoch  6/15 | Train Acc: 74.35% | Test Acc: 74.21% | Time:  3.62s
+  Epoch  7/15 | Train Acc: 75.87% | Test Acc: 75.33% | Time:  3.62s
+  Epoch  8/15 | Train Acc: 77.06% | Test Acc: 76.20% | Time:  3.62s
+  Epoch  9/15 | Train Acc: 77.93% | Test Acc: 76.57% | Time:  3.62s
+  Epoch 10/15 | Train Acc: 78.43% | Test Acc: 76.63% | Time:  3.62s
+  Epoch 11/15 | Train Acc: 79.26% | Test Acc: 77.70% | Time:  3.62s
+  Epoch 12/15 | Train Acc: 79.78% | Test Acc: 78.19% | Time:  3.62s
+  Epoch 13/15 | Train Acc: 80.00% | Test Acc: 78.41% | Time:  3.62s
+  Epoch 14/15 | Train Acc: 80.36% | Test Acc: 78.51% | Time:  3.62s
+  Epoch 15/15 | Train Acc: 80.53% | Test Acc: 78.49% | Time:  3.62s
+
+------------------------------------------------------------------------
+[Train] DEQ (Implicit) | Total Params: 43,274 | Core Params: 37,120
+------------------------------------------------------------------------
+  Epoch  1/15 | Train Acc: 45.44% | Test Acc: 53.81% | Time: 35.88s | FwdIters: 10.44 | BwdIters: 14.42 | ||W||: 12.39
+  Epoch  2/15 | Train Acc: 60.19% | Test Acc: 63.58% | Time: 49.38s | FwdIters: 13.08 | BwdIters: 20.47 | ||W||: 12.96
+  Epoch  3/15 | Train Acc: 67.05% | Test Acc: 67.84% | Time: 60.82s | FwdIters: 16.27 | BwdIters: 24.62 | ||W||: 13.46
+  Epoch  4/15 | Train Acc: 70.91% | Test Acc: 70.29% | Time: 64.75s | FwdIters: 18.49 | BwdIters: 25.00 | ||W||: 13.83
+  Epoch  5/15 | Train Acc: 72.98% | Test Acc: 72.43% | Time: 69.13s | FwdIters: 21.53 | BwdIters: 25.00 | ||W||: 14.13
+  Epoch  6/15 | Train Acc: 74.57% | Test Acc: 74.29% | Time: 72.07s | FwdIters: 23.54 | BwdIters: 25.00 | ||W||: 14.38
+  Epoch  7/15 | Train Acc: 75.90% | Test Acc: 74.42% | Time: 73.94s | FwdIters: 24.83 | BwdIters: 25.00 | ||W||: 14.57
+  Epoch  8/15 | Train Acc: 76.97% | Test Acc: 76.17% | Time: 74.22s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 14.73
+  Epoch  9/15 | Train Acc: 77.82% | Test Acc: 76.43% | Time: 74.04s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 14.85
+  Epoch 10/15 | Train Acc: 78.55% | Test Acc: 76.64% | Time: 74.12s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 14.92
+  Epoch 11/15 | Train Acc: 79.12% | Test Acc: 77.44% | Time: 74.23s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 14.97
+  Epoch 12/15 | Train Acc: 79.72% | Test Acc: 77.93% | Time: 74.19s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 15.00
+  Epoch 13/15 | Train Acc: 80.17% | Test Acc: 78.15% | Time: 74.07s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 15.02
+  Epoch 14/15 | Train Acc: 80.44% | Test Acc: 78.18% | Time: 74.12s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 15.03
+  Epoch 15/15 | Train Acc: 80.82% | Test Acc: 78.17% | Time: 74.33s | FwdIters: 25.00 | BwdIters: 25.00 | ||W||: 15.03
+
+========================================================================
+[Exp 2b] Evaluating Extrapolation & Overthinking for k = 1..30 ...
+========================================================================
+  Loop (trained K=5):
+    k=1: Acc=22.05% | k=5 (train): Acc=78.49% | k=30: Acc=64.81%
+    Residual at k=5: 2.5819e-01 | at k=30: 1.5479e-01
+  DEQ (Implicit):
+    k=1: Acc=25.72% | k=5: Acc=66.29% | k=30: Acc=78.13%
+    Residual at k=5: 2.2047e-01 | at k=30: 2.5241e-02
+
+========================================================================
+[Exp 3a] Comparing Picard Iteration vs. Anderson Acceleration ...
+========================================================================
+  [Init-scale weights] Step 35 residual -> Picard: 4.963e-06 | Anderson: 4.352e-06
+  [Trained DEQ layer] Step 35 residual -> Picard: 1.087e-01 | Anderson: 2.071e-02
+
+All experiments finished! Saved full metrics to: /home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop/outputs/results.json
+Saved: /home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop/outputs/fig1_param_efficiency.png
+Saved: /home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop/outputs/fig2a_memory_wall.png
+Saved: /home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop/outputs/fig2b_overthinking.png
+Saved: /home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop/outputs/fig3_deq_compute_cost.png
+
+All 4 PPT figures generated successfully!
