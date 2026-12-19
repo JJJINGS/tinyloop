@@ -5,8 +5,8 @@
 This repository compares three depth paradigms using the **exact same `ResNetLayer`, input Stem, and classification Head**:
 
 - **Explicit** — weight-unshared, fixed-depth feedforward network
-- **Looped** — weight-shared recurrence with finite horizon $K$
-- **DEQ** — Deep Equilibrium Model (implicit fixed-point network, $K \to \infty$)
+- **Looped** — weight-shared recurrence with finite horizon K
+- **DEQ** — Deep Equilibrium Model (implicit fixed-point network, K → ∞)
 
 All experiments are reproducible with one command, including checkpoints, raw metrics, and 300-DPI publication-ready figures.
 
@@ -15,9 +15,9 @@ All experiments are reproducible with one command, including checkpoints, raw me
 ## ✨ Highlights
 
 - 🔬 **Strictly controlled architecture**: every model shares the same core block `ResNetLayer(chan=32, inner_chan=64)`.
-- ⚡ **Parameter efficiency**: `Loop` and `DEQ` outperform a 1-layer explicit network by `+3.7%` and `+3.4%` using only $1\times$ core-block parameters.
-- 🧱 **The training memory wall**: Loop / explicit BPTT scales as $O(K)$, while DEQ implicit differentiation stays $O(1)$ (**5.4× lower peak memory at $K=40$**).
-- 📉 **Overthinking vs. fixed-point stability**: extrapolating to $k=30$, Loop drops by `-13.7%`, while DEQ remains flat (`78.13%`).
+- ⚡ **Parameter efficiency**: `Loop` and `DEQ` outperform a 1-layer explicit network by `+3.7%` and `+3.4%` using only 1× core-block parameters.
+- 🧱 **The training memory wall**: Loop / explicit BPTT scales as O(K), while DEQ implicit differentiation stays O(1) (**5.4× lower peak memory at K = 40**).
+- 📉 **Overthinking vs. fixed-point stability**: extrapolating to k = 30, Loop drops by `-13.7%`, while DEQ remains flat (`78.13%`).
 - ⏱️ **Compute trade-off**: DEQ saves activation memory at the cost of iterative forward/backward solving (**19.4× slower per epoch** than Loop).
 
 ---
@@ -113,21 +113,21 @@ This regenerates all 4 figures at 300 DPI from the existing metrics.
 
 All models use the same core block `ResNetLayer(chan=32, inner_chan=64)` and are trained on CIFAR-10 for 15 epochs (`AdamW`, `lr=1.5e-3`, cosine annealing, `batch_size=512`).
 
-| Dimension | Explicit (1-Layer) | Explicit (5-Layer) | Loop (K=5, Shared) | DEQ (Implicit, $K\to\infty$) |
+| Dimension | Explicit (1-Layer) | Explicit (5-Layer) | Loop (K=5, Shared) | DEQ (Implicit, K → ∞) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Core block params** | `37.1K` ($1\times$) | `185.6K` ($5\times$) | **`37.1K` ($1\times$)** | **`37.1K` ($1\times$)** |
+| **Core block params** | `37.1K` (1×) | `185.6K` (5×) | **`37.1K` (1×)** | **`37.1K` (1×)** |
 | **Total params** | `43.3K` | `191.8K` | **`43.3K`** | **`43.3K`** |
 | **Best test accuracy** | `74.83%` | `81.22%` (+6.4%) | **`78.51%` (+3.7%)** | **`78.18%` (+3.4%)** |
-| **Peak training memory ($K=40$)** | `4008.6 MiB` ($O(K)$) | `4008.6 MiB` ($O(K)$) | `4003.0 MiB` ($O(K)$) | **`737.8 MiB` ($O(1)$, 5.4× saving)** |
-| **Accuracy at $k=30$** | N/A | N/A | `64.81%` (**−13.7% drop**) | **`78.13%` (flat)** |
-| **Relative residual at $k=30$** | — | — | `1.55e-1` (non-convergent) | **`2.52e-2` (6.1× lower)** |
+| **Peak training memory (K = 40)** | `4008.6 MiB` O(K) | `4008.6 MiB` O(K) | `4003.0 MiB` O(K) | **`737.8 MiB` O(1), 5.4× saving** |
+| **Accuracy at k = 30** | N/A | N/A | `64.81%` (**−13.7% drop**) | **`78.13%` (flat)** |
+| **Relative residual at k = 30** | — | — | `1.55e-1` (non-convergent) | **`2.52e-2` (6.1× lower)** |
 | **Steady-state epoch time** | **`1.22 s`** | `3.62 s` | `3.62 s` | `70.2 s` (**19.4× slower, grows with training**) |
 
 > 📌 **Notes**:
 > - Accuracy differences are measured in percentage points.
-> - Memory figures use MiB ($2^{20}$ bytes). At $K=40$, DEQ saves about `81.6%` peak memory compared with Loop (`738 MiB` vs. `4003 MiB`).
+> - Memory figures use MiB (2^20 bytes). At K = 40, DEQ saves about `81.6%` peak memory compared with Loop (`738 MiB` vs. `4003 MiB`).
 > - Epoch times average epochs 2–15 and include CPU-side Anderson linear-system overhead.
-> - At $k=30$, the `6.1×` ratio compares relative residuals only; it is not a direct ratio of distances to the fixed point.
+> - At k = 30, the `6.1×` ratio compares relative residuals only; it is not a direct ratio of distances to the fixed point.
 
 ---
 
@@ -136,24 +136,25 @@ All models use the same core block `ResNetLayer(chan=32, inner_chan=64)` and are
 | File | Description |
 | :--- | :--- |
 | `fig1_param_efficiency.png` | 📈 Parameter efficiency: params vs. accuracy + test-accuracy trajectories |
-| `fig2a_memory_wall.png` | 🧱 Training memory wall: $O(K)$ BPTT vs. $O(1)$ implicit DEQ |
-| `fig2b_overthinking.png` | 🧠 Test extrapolation $k=1..30$: overthinking vs. equilibrium convergence |
+| `fig2a_memory_wall.png` | 🧱 Training memory wall: O(K) BPTT vs. O(1) implicit DEQ |
+| `fig2b_overthinking.png` | 🧠 Test extrapolation k = 1..30: overthinking vs. equilibrium convergence |
 | `fig3_deq_compute_cost.png` | ⚡ DEQ compute cost: Anderson acceleration, epoch time, and growing stiffness |
 
 ---
 
 ## 🧪 Experimental Setup
 
-- 🧩 **Stem**: $3\times 3$ Conv + BatchNorm generates input feature $x$.
-- 🧱 **Core block**: single `ResNetLayer(chan=32, inner_chan=64)`: two $3\times 3$ convolutions (`32 → 64 → 32`) and three GroupNorm layers (`8` groups):
-  $$
-  u = \mathrm{GN}_1(\mathrm{ReLU}(C_1 z)), \qquad
-  z' = f_\theta(z, x) = \mathrm{GN}_3\!\left(\mathrm{ReLU}\!\left(0.5z + \mathrm{GN}_2(x) + 0.25 C_2 u\right)\right)
-  $$
-- 🎯 **Head**: BatchNorm → $8\times 8$ average pooling → flatten → 10-class linear layer.
+- 🧩 **Stem**: 3×3 Conv + BatchNorm generates input feature $x$.
+- 🧱 **Core block**: a single `ResNetLayer(chan=32, inner_chan=64)` with two 3×3 convolutions (`32 → 64 → 32`) and three GroupNorm layers (`8` groups):
+
+$$
+u = \mathrm{GN}_1(\mathrm{ReLU}(C_1 z)), \qquad z' = f_\theta(z, x) = \mathrm{GN}_3\!\left(\mathrm{ReLU}\!\left(0.5z + \mathrm{GN}_2(x) + 0.25 C_2 u\right)\right)
+$$
+
+- 🎯 **Head**: BatchNorm → 8×8 average pooling → flatten → 10-class linear layer.
 - 🚀 **Initialization**: 1-layer explicit starts from $z_0 = x$; 5-layer explicit, 5-step Loop, and DEQ start from $z_0 = 0$.
-- 🔁 **Loop model**: $z_0 = 0,\; z_{k+1} = f_\theta(z_k, x),\; \hat{y} = h(z_K)$ with shared $\theta$ and $K=5$.
-- ♾️ **DEQ solver**: Picard / Anderson acceleration, history window $m=5$, damping $\lambda=10^{-4}$, relative residual tolerance $10^{-2}$, max `25` iterations.
+- 🔁 **Loop model**: $z_0 = 0,\; z_{k+1} = f_\theta(z_k, x),\; \hat{y} = h(z_K)$ with shared $\theta$ and $K = 5$.
+- ♾️ **DEQ solver**: Picard / Anderson acceleration, history window $m = 5$, damping $\lambda = 10^{-4}$, relative residual tolerance $10^{-2}$, max `25` iterations.
 - 🧮 **Implicit backward**: solve $(I - J_f^\top)v = g$ via autodiff on $v = g + J_f^\top v$, then $\nabla_\theta \mathcal{L} = B^\top v$.
 - 🖥️ **Hardware**: Huawei Ascend 910B3 NPU (64 GB).
 
