@@ -41,15 +41,18 @@ tiny_loop/
 
 ---
 
-## 三、一键复现与秒级重绘命令
+## 三、复现命令
 
 ### 1. 一键运行全部实验 + 出图（默认使用空闲卡 `npu:1`）
 ```bash
-bash /home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop/run_all.sh
+git clone https://github.com/JJJINGS/tinyloop.git
+cd tinyloop
+
+bash run_all.sh
 ```
 
-### 2. 仅调整图表样式并 1 秒重绘（无需重训模型）
+### 2. 仅调整图表样式并重绘（无需重训模型）
 ```bash
-cd /home/ma-user/modelarts/user-job-dir/yzh/code/tiny_loop
-/home/ma-user/modelarts/user-job-dir/yzh/envs/deq/bin/python plot_results.py --results outputs/results.json
+cd tinyloop
+python plot_results.py --results outputs/results.json
 ```
